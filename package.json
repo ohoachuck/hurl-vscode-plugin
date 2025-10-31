@@ -1,0 +1,61 @@
+{
+  "name": "hurl-syntax",
+  "displayName": "Hurl Syntax Highlighting",
+  "description": "Coloration syntaxique pour les fichiers Hurl (.hurl)",
+  "version": "1.0.0",
+  "publisher": "olivier-hoachuck",
+  "engines": {
+    "vscode": "^1.60.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "keywords": [
+    "hurl",
+    "http",
+    "api",
+    "testing",
+    "rest"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "hurl",
+        "aliases": [
+          "Hurl",
+          "hurl"
+        ],
+        "extensions": [
+          ".hurl"
+        ],
+        "configuration": "./language-configuration.json",
+        "icon": {
+          "light": "./images/hurl-icon.png",
+          "dark": "./images/hurl-icon.png"
+        }
+      }
+    ],
+    "grammars": [
+      {
+        "language": "hurl",
+        "scopeName": "source.hurl",
+        "path": "./syntaxes/hurl.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "hurl",
+        "path": "./snippets/hurl.json"
+      }
+    ]
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ohoachuck/hurl-vscode-plugin"
+  },
+  "bugs": {
+    "url": "https://github.com/ohoachuck/hurl-vscode-plugin/issues"
+  },
+  "homepage": "https://github.com/ohoachuck/hurl-vscode-plugin#readme",
+  "license": "MIT"
+}

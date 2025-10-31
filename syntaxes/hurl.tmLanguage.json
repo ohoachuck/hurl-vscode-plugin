@@ -1,0 +1,188 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Hurl",
+  "scopeName": "source.hurl",
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#http-method" },
+    { "include": "#http-version" },
+    { "include": "#sections" },
+    { "include": "#headers" },
+    { "include": "#variables" },
+    { "include": "#strings" },
+    { "include": "#numbers" },
+    { "include": "#booleans" },
+    { "include": "#operators" },
+    { "include": "#keywords" },
+    { "include": "#json-body" },
+    { "include": "#xml-body" },
+    { "include": "#multiline-string" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.number-sign.hurl",
+          "match": "#.*$"
+        }
+      ]
+    },
+    "http-method": {
+      "patterns": [
+        {
+          "name": "keyword.control.http-method.hurl",
+          "match": "^\\s*(GET|POST|PUT|DELETE|PATCH|HEAD|OPTIONS|CONNECT|TRACE)\\b"
+        }
+      ]
+    },
+    "http-version": {
+      "patterns": [
+        {
+          "name": "constant.language.http-version.hurl",
+          "match": "^\\s*(HTTP)(/[0-9]+\\.[0-9]+|/[0-9]+)?\\s+([0-9]{3}|\\*)",
+          "captures": {
+            "1": { "name": "constant.language.http-version.hurl" },
+            "2": { "name": "constant.numeric.http-version.hurl" },
+            "3": { "name": "constant.numeric.status-code.hurl" }
+          }
+        }
+      ]
+    },
+    "sections": {
+      "patterns": [
+        {
+          "name": "entity.name.section.hurl",
+          "match": "^\\s*\\[(QueryStringParams|Query|FormParams|Form|MultipartFormData|Multipart|Cookies|Captures|Asserts|BasicAuth|Options)\\]"
+        }
+      ]
+    },
+    "headers": {
+      "patterns": [
+        {
+          "match": "^([A-Za-z][A-Za-z0-9-]*)\\s*:\\s*(.*)$",
+          "captures": {
+            "1": { "name": "entity.name.tag.header.hurl" },
+            "2": { "name": "string.unquoted.header-value.hurl" }
+          }
+        }
+      ]
+    },
+    "variables": {
+      "patterns": [
+        {
+          "name": "variable.other.hurl",
+          "match": "\\{\\{[a-zA-Z_][a-zA-Z0-9_-]*\\}\\}"
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.hurl",
+          "begin": "\"",
+          "end": "\"",
+          "patterns": [
+            {
+              "name": "constant.character.escape.hurl",
+              "match": "\\\\([\"\\\\/bfnrt]|u[0-9a-fA-F]{4})"
+            }
+          ]
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.hurl",
+          "match": "\\b([0-9]+\\.?[0-9]*|\\.[0-9]+)([eE][+-]?[0-9]+)?\\b"
+        }
+      ]
+    },
+    "booleans": {
+      "patterns": [
+        {
+          "name": "constant.language.boolean.hurl",
+          "match": "\\b(true|false|null)\\b"
+        }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        {
+          "name": "keyword.operator.comparison.hurl",
+          "match": "\\b(==|!=|>|>=|<|<=|contains|not contains|startsWith|endsWith|matches|exists|not exists|isInteger|isFloat|isBoolean|isString|isCollection|count|isEmpty|isNumber|isIsoDate|isIpv4|isIpv6)\\b"
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "name": "keyword.other.hurl",
+          "match": "\\b(status|header|cookie|body|xpath|jsonpath|regex|variable|duration|bytes|sha256|md5|certificate|url|ip|base64|hex|file)\\b"
+        },
+        {
+          "name": "support.function.hurl",
+          "match": "\\b(getEnv|newDate|newUuid)\\b"
+        },
+        {
+          "name": "support.function.filter.hurl",
+          "match": "\\b(count|urlEncode|urlDecode|htmlEscape|htmlUnescape|toInt|toFloat|decode|format|toDate|nth|replace|split|regex|daysAfterNow|daysBeforeNow|jsonpath|xpath)\\b"
+        }
+      ]
+    },
+    "json-body": {
+      "patterns": [
+        {
+          "begin": "^\\s*\\{",
+          "end": "^\\s*\\}",
+          "name": "meta.structure.dictionary.json.hurl",
+          "patterns": [
+            { "include": "source.json" }
+          ]
+        }
+      ]
+    },
+    "xml-body": {
+      "patterns": [
+        {
+          "begin": "<\\?xml",
+          "end": ">",
+          "name": "meta.tag.preprocessor.xml.hurl",
+          "patterns": [
+            { "include": "text.xml" }
+          ]
+        }
+      ]
+    },
+    "multiline-string": {
+      "patterns": [
+        {
+          "begin": "^\\s*```(json|xml|graphql|html)?",
+          "end": "^\\s*```",
+          "name": "string.quoted.triple.hurl",
+          "captures": {
+            "1": { "name": "entity.name.tag.language.hurl" }
+          },
+          "patterns": [
+            { "include": "#variables" }
+          ]
+        },
+        {
+          "begin": "base64,",
+          "end": ";",
+          "name": "string.other.base64.hurl"
+        },
+        {
+          "begin": "hex,",
+          "end": ";",
+          "name": "string.other.hex.hurl"
+        },
+        {
+          "begin": "file,",
+          "end": ";",
+          "name": "string.other.file.hurl"
+        }
+      ]
+    }
+  }
+}
